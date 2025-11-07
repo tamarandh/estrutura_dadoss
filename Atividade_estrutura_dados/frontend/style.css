@@ -1,0 +1,121 @@
+
+:root {
+  --primary: #0b5ed7;
+  --light: #f5f7fb;
+  --card: #ffffff;
+  --text: #222;
+  --muted: #666;
+  --radius: 10px;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+* { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+body { background: var(--light); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+header {
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 { font-size: 25px; font-weight: 600; }
+
+.card h2{
+  font-size: 30px;
+}
+
+.card a {
+  color: #0b5ed7;
+  margin: 24px;
+  text-decoration: none;
+  font-size: 20px;
+  background-color: #ececec;
+  border-radius: 8px;
+  padding: 6px 5px;
+  display: inline-block;
+  transition: padding 0.3s ease, background-color 0.3s ease;
+}
+
+.card a:hover {
+    color: #fff;
+    padding: 8px 7px; 
+    background-color: #0056b3; 
+    cursor: pointer; 
+}
+
+main a:hover { text-decoration: underline; }
+
+
+main {
+  flex: 1;
+  padding: 64px;
+  max-width: 900px;
+  margin: 0 auto;
+  
+}
+
+.card p {
+  margin-bottom: 30px;
+  font-size: 23px;
+  
+}
+
+.card {
+  background: var(--card);
+  text-align: center;
+  padding: 50px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  width: 900px;
+  min-height: 300px;
+  background-color: #ffffff;
+}
+
+h2 { margin-bottom: 12px; }
+
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+}
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover { opacity: 0.9; }
+
+.list {
+  border: 1px solid #eee;
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 10px;
+}
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 8px;
+}
+.list-item:last-child { border-bottom: none; }
+
+.result {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 10px;
+  border-radius: var(--radius);
+  white-space: pre-wrap;
+  font-family: monospace;
+}

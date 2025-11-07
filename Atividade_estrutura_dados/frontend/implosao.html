@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Implosão</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Implosão</h1>
+  <!-- <nav>
+    <a href="index.html">Início</a>
+    <a href="listar.html">Listar</a>
+    <a href="cadastrar.html">Cadastrar</a>
+    <a href="explosao.html">Explosão</a>
+    <a href="atualizar.html">Atualizar</a>
+    <a href="excluir.html">Excluir</a>
+  </nav> -->
+</header>
+<main>
+  <div class="card">
+    <h2>Implosão de Produto</h2>
+    <input id="nome" placeholder="Nome do produto">
+    <input id="quantidade" type="number" value="1" min="1" placeholder="Quantidade">
+    <button onclick="implodir(document.getElementById('nome').value)">Gerar Implosão</button>
+    <pre id="resultado" class="result"></pre>
+  </div>
+    <a href="index.html"> <button>Voltar</button></a>
+</main>
+</body>
+</html>

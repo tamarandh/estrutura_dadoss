@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastrar Produto</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Cadastrar Produto</h1>
+  <!-- <nav>
+    <a href="index.html">Início</a>
+    <a href="listar.html">Listar</a>
+    <a href="explosao.html">Explosão</a>
+    <a href="implosao.html">Implosão</a>
+    <a href="atualizar.html">Atualizar</a>
+    <a href="excluir.html">Excluir</a>
+  </nav> -->
+</header>
+<main>
+  <div class="card">
+    <h2>Novo Produto</h2>
+    <form onsubmit="event.preventDefault(); cadastrarProduto();">
+      <input id="nome" placeholder="Nome do produto" required>
+      <input id="pai" placeholder="Cor (ou deixe vazio)">
+      <input id="qtd" type="number" placeholder="Quantidade" required step="0.01">
+      <input id="preco" type="number" placeholder="Custo unitário" required step="0.01">
+      <button type="submit">Cadastrar</button>
+    </form>
+  </div>
+    <a href="index.html"> <button>Voltar</button></a>
+</main>
+</body>
+</html>
