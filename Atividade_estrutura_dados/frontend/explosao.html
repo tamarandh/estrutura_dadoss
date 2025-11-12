@@ -1,32 +1,73 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>Explosão</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-<header>
-  <h1>Explosão</h1>
-  <!-- <nav>
-    <a href="index.html">Início</a>
-    <a href="listar.html">Listar</a>
-    <a href="cadastrar.html">Cadastrar</a>
-    <a href="implosao.html">Implosão</a>
-    <a href="atualizar.html">Atualizar</a>
-    <a href="excluir.html">Excluir</a>
-  </nav> -->
-</header>
-<main>
-  <div class="card">
-    <h2>Explosão de Produto</h2>
-    <input id="nome" placeholder="Nome do produto">
-    <button onclick="explodir(document.getElementById('nome').value)">Gerar Explosão</button>
-    <pre id="resultado" class="result"></pre>
-  </div>
-    <a href="index.html"> <button>Voltar</button></a>
-</main>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Explosão</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>💥 Explosão de Produto</h1>
+    </header>
+    <main>
+      <div class="card">
+        <h2>💥 Explosão de Produto</h2>
+        <p>
+          Visualize a estrutura completa do produto e seus componentes em
+          árvore:
+        </p>
 
-</body>
+        <label for="nome"><strong>Selecione um Produto:</strong></label>
+        <input
+          id="nome"
+          placeholder="Ex: Caneta, Computador..."
+          required
+          list="produtos-disponiveis"
+        />
+        <datalist id="produtos-disponiveis"></datalist>
+
+        <button
+          onclick="explodir(document.getElementById('nome').value)"
+          class="btn btn-info"
+        >
+          💥 Gerar Explosão
+        </button>
+        <button
+          onclick="exibirArvoreTexto(document.getElementById('nome').value)"
+          class="btn btn-primary"
+        >
+          📊 Ver Árvore em Texto
+        </button>
+
+        <hr />
+
+        <h3>Resultado:</h3>
+        <pre id="resultado" class="result">
+Selecione um produto e clique em "Gerar Explosão"...</pre
+        >
+      </div>
+
+      <a href="index.html"
+        ><button class="btn btn-secondary">← Voltar</button></a
+      >
+    </main>
+
+    <script>
+      async function carregarProdutos() {
+        try {
+          const produtos = await api("/produtos/");
+          const datalist = document.getElementById("produtos-disponiveis");
+          const produtosRaiz = produtos.filter((p) => p.parent_name === null);
+          datalist.innerHTML = produtosRaiz
+            .map((p) => `<option value="${p.name}">`)
+            .join("");
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", carregarProdutos);
+    </script>
+  </body>
 </html>

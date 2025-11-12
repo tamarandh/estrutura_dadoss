@@ -1,32 +1,77 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>Implosão</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-<header>
-  <h1>Implosão</h1>
-  <!-- <nav>
-    <a href="index.html">Início</a>
-    <a href="listar.html">Listar</a>
-    <a href="cadastrar.html">Cadastrar</a>
-    <a href="explosao.html">Explosão</a>
-    <a href="atualizar.html">Atualizar</a>
-    <a href="excluir.html">Excluir</a>
-  </nav> -->
-</header>
-<main>
-  <div class="card">
-    <h2>Implosão de Produto</h2>
-    <input id="nome" placeholder="Nome do produto">
-    <input id="quantidade" type="number" value="1" min="1" placeholder="Quantidade">
-    <button onclick="implodir(document.getElementById('nome').value)">Gerar Implosão</button>
-    <pre id="resultado" class="result"></pre>
-  </div>
-    <a href="index.html"> <button>Voltar</button></a>
-</main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Implosão</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>🔧 Implosão de Produto</h1>
+    </header>
+    <main>
+      <div class="card">
+        <h2>🔧 Implosão de Produto</h2>
+        <p>
+          Calcule o custo total e a quantidade de componentes necessários para
+          produzir em lote:
+        </p>
+
+        <label for="nome"><strong>Selecione um Produto:</strong></label>
+        <input
+          id="nome"
+          placeholder="Ex: Caneta, Computador..."
+          required
+          list="produtos-implosao"
+        />
+        <datalist id="produtos-implosao"></datalist>
+
+        <label for="quantidade"><strong>Quantidade a Produzir:</strong></label>
+        <input
+          id="quantidade"
+          type="number"
+          value="1"
+          min="1"
+          placeholder="1"
+          required
+        />
+
+        <button
+          onclick="implodir(document.getElementById('nome').value)"
+          class="btn btn-warning"
+        >
+          🔧 Calcular Implosão
+        </button>
+
+        <hr />
+
+        <h3>Resultado:</h3>
+        <pre id="resultado" class="result">
+Selecione um produto e clique em "Calcular Implosão"...</pre
+        >
+      </div>
+
+      <a href="index.html"
+        ><button class="btn btn-secondary">← Voltar</button></a
+      >
+    </main>
+
+    <script>
+      async function carregarProdutos() {
+        try {
+          const produtos = await api("/produtos/");
+          const datalist = document.getElementById("produtos-implosao");
+          const produtosRaiz = produtos.filter((p) => p.parent_name === null);
+          datalist.innerHTML = produtosRaiz
+            .map((p) => `<option value="${p.name}">`)
+            .join("");
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", carregarProdutos);
+    </script>
+  </body>
 </html>

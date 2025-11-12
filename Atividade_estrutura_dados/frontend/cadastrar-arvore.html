@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cadastrar Produto - Árvore</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .tree-builder {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-top: 20px;
+      }
+
+      .tree-panel {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        border: 2px solid #ddd;
+      }
+
+      .tree-panel h3 {
+        margin-top: 0;
+        color: var(--primary);
+      }
+
+      .product-item {
+        background: white;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .product-item.root {
+        border-left-color: var(--success);
+        background: #f0f7ff;
+      }
+
+      .product-item.child {
+        margin-left: 20px;
+        border-left-color: var(--info);
+      }
+
+      .product-item.grandchild {
+        margin-left: 40px;
+        border-left-color: #ffc107;
+      }
+
+      .product-info {
+        flex: 1;
+      }
+
+      .product-name {
+        font-weight: bold;
+        color: var(--text);
+      }
+
+      .product-details {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      .product-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn-small {
+        padding: 6px 12px;
+        font-size: 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-small:hover {
+        opacity: 0.8;
+      }
+
+      .btn-small.danger {
+        background: var(--danger);
+      }
+
+      .form-section {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      .form-section h3 {
+        margin-top: 0;
+        color: var(--primary);
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: var(--text);
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.1);
+      }
+
+      .btn-add {
+        width: 100%;
+        padding: 12px;
+        background: var(--success);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .btn-add:hover {
+        background: #157347;
+      }
+
+      .empty-message {
+        color: var(--muted);
+        font-style: italic;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .tree-summary {
+        background: #e7f3ff;
+        border-left: 4px solid var(--primary);
+        padding: 15px;
+        border-radius: 6px;
+        margin: 20px 0;
+      }
+
+      .tree-summary strong {
+        color: var(--primary);
+      }
+
+      @media (max-width: 1000px) {
+        .tree-builder {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🌳 Construtor de Árvore de Produtos</h1>
+    </header>
+
+    <main>
+      <div class="card">
+        <h2>Crie seu Produto e seus Componentes</h2>
+        <p>
+          Construa uma estrutura hierárquica do seu produto adicionando
+          componentes filho. Exemplo: Computador → Gabinete → Placa-Mãe → CPU
+        </p>
+
+        <div class="tree-builder">
+          <!-- Painel de Formulário -->
+          <div>
+            <div class="form-section">
+              <h3>1️⃣ Criar Produto Raiz</h3>
+              <p style="font-size: 13px; color: var(--muted)">
+                Comece criando o produto principal:
+              </p>
+              <div class="form-group">
+                <label for="nomeProdutoRaiz">Nome do Produto Principal *</label>
+                <input
+                  type="text"
+                  id="nomeProdutoRaiz"
+                  placeholder="Ex: Computador, Caneta, Carro..."
+                />
+              </div>
+              <div class="form-group">
+                <label for="precoRaiz">Custo Unitário (R$) *</label>
+                <input
+                  type="number"
+                  id="precoRaiz"
+                  placeholder="0.00"
+                  step="0.01"
+                  min="0"
+                />
+              </div>
+              <button class="btn-add" onclick="criarProdutoRaiz()">
+                ➕ Criar Produto Principal
+              </button>
+            </div>
+
+            <div class="form-section">
+              <h3>2️⃣ Adicionar Componentes</h3>
+              <p style="font-size: 13px; color: var(--muted)">
+                Adicione componentes ao seu produto:
+              </p>
+
+              <div class="form-group">
+                <label for="selecionarPai">Componente Pai *</label>
+                <select id="selecionarPai" onchange="atualizarPai()">
+                  <option value="">-- Selecione um componente --</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="nomeComponente">Nome do Componente *</label>
+                <input
+                  type="text"
+                  id="nomeComponente"
+                  placeholder="Ex: Gabinete, Placa-Mãe, Tinta..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="qtdComponente">Quantidade Necessária *</label>
+                <input
+                  type="number"
+                  id="qtdComponente"
+                  placeholder="1"
+                  step="0.01"
+                  min="0.01"
+                  value="1"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="precoComponente">Custo Unitário (R$) *</label>
+                <input
+                  type="number"
+                  id="precoComponente"
+                  placeholder="0.00"
+                  step="0.01"
+                  min="0"
+                />
+              </div>
+
+              <button
+                class="btn-add"
+                onclick="adicionarComponente()"
+                style="background: var(--info); color: black"
+              >
+                ➕ Adicionar Componente
+              </button>
+            </div>
+
+            <div class="form-section" id="sectionSalvar" style="display: none">
+              <h3>3️⃣ Finalizar</h3>
+              <p style="font-size: 13px; color: var(--muted)">
+                Quando terminar de adicionar componentes:
+              </p>
+              <button
+                class="btn-add"
+                onclick="salvarArvoreCompleta()"
+                style="background: var(--success)"
+              >
+                ✓ Salvar Árvore Completa
+              </button>
+              <button
+                class="btn-add"
+                onclick="limparTudo()"
+                style="background: var(--danger); margin-top: 10px"
+              >
+                🗑️ Limpar Tudo
+              </button>
+            </div>
+          </div>
+
+          <!-- Painel de Visualização -->
+          <div>
+            <div class="tree-panel">
+              <h3>📊 Visualização da Árvore</h3>
+              <div id="arvoreVisual">
+                <div class="empty-message">
+                  Crie um produto principal para começar...
+                </div>
+              </div>
+            </div>
+
+            <div class="tree-summary" id="resumoArvore" style="display: none">
+              <strong>📈 Resumo:</strong><br />
+              Produtos totais: <span id="totalProdutos">0</span><br />
+              Componentes raiz: <span id="componentesRaiz">0</span><br />
+              Profundidade máxima: <span id="profundidade">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="index.html"
+        ><button class="btn btn-secondary">← Voltar</button></a
+      >
+    </main>
+
+    <script>
+      let arvore = null;
+      let todosOsProdutos = [];
+
+      function criarProdutoRaiz() {
+        const nome = document.getElementById("nomeProdutoRaiz").value.trim();
+        const preco = parseFloat(document.getElementById("precoRaiz").value);
+
+        if (!nome) {
+          alert("Preencha o nome do produto principal!");
+          return;
+        }
+        if (isNaN(preco) || preco < 0) {
+          alert("Preencha o custo com um valor válido!");
+          return;
+        }
+
+        // Criar o nó raiz
+        arvore = {
+          name: nome,
+          parent_name: null,
+          qty: 1,
+          unit_cost: preco,
+          children: [],
+        };
+
+        todosOsProdutos = [{ ...arvore }];
+
+        // Atualizar interface
+        document.getElementById(
+          "selecionarPai"
+        ).innerHTML = `<option value="${nome}">${nome} (raiz)</option>`;
+        document.getElementById("sectionSalvar").style.display = "block";
+        document.getElementById("nomeProdutoRaiz").disabled = true;
+        document.getElementById("precoRaiz").disabled = true;
+        document.querySelector(".form-section button").disabled = true;
+
+        visualizarArvore();
+        limparFormularioComponente();
+      }
+
+      function adicionarComponente() {
+        const pai = document.getElementById("selecionarPai").value;
+        const nome = document.getElementById("nomeComponente").value.trim();
+        const qtd = parseFloat(document.getElementById("qtdComponente").value);
+        const preco = parseFloat(
+          document.getElementById("precoComponente").value
+        );
+
+        if (!arvore) {
+          alert("Crie um produto principal primeiro!");
+          return;
+        }
+        if (!pai) {
+          alert("Selecione o componente pai!");
+          return;
+        }
+        if (!nome) {
+          alert("Preencha o nome do componente!");
+          return;
+        }
+        if (isNaN(qtd) || qtd <= 0) {
+          alert("Preencha a quantidade com um valor válido!");
+          return;
+        }
+        if (isNaN(preco) || preco < 0) {
+          alert("Preencha o custo com um valor válido!");
+          return;
+        }
+
+        // Adicionar à lista de produtos
+        const novoComponente = {
+          name: nome,
+          parent_name: pai,
+          qty: qtd,
+          unit_cost: preco,
+          children: [],
+        };
+
+        todosOsProdutos.push(novoComponente);
+
+        // Atualizar select de componentes
+        const select = document.getElementById("selecionarPai");
+        if (!Array.from(select.options).some((opt) => opt.value === nome)) {
+          const option = document.createElement("option");
+          option.value = nome;
+          option.text = nome;
+          select.appendChild(option);
+        }
+
+        visualizarArvore();
+        limparFormularioComponente();
+      }
+
+      function visualizarArvore() {
+        const container = document.getElementById("arvoreVisual");
+
+        if (!arvore) {
+          container.innerHTML =
+            '<div class="empty-message">Crie um produto principal para começar...</div>';
+          return;
+        }
+
+        let html = "";
+
+        // Render raiz
+        html += `
+      <div class="product-item root">
+        <div class="product-info">
+          <div class="product-name">🌳 ${arvore.name}</div>
+          <div class="product-details">Qtd: ${
+            arvore.qty
+          } | R$ ${arvore.unit_cost.toFixed(2)}</div>
+        </div>
+      </div>
+    `;
+
+        // Render filhos
+        const filhos = todosOsProdutos.filter(
+          (p) => p.parent_name === arvore.name
+        );
+        filhos.forEach((filho) => {
+          html += `
+        <div class="product-item child">
+          <div class="product-info">
+            <div class="product-name">📦 ${filho.name}</div>
+            <div class="product-details">Qtd: ${
+              filho.qty
+            } | R$ ${filho.unit_cost.toFixed(2)}</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-small danger" onclick="removerComponente('${
+              filho.name
+            }')">✕</button>
+          </div>
+        </div>
+      `;
+
+          // Render netos
+          const netos = todosOsProdutos.filter(
+            (p) => p.parent_name === filho.name
+          );
+          netos.forEach((neto) => {
+            html += `
+          <div class="product-item grandchild">
+            <div class="product-info">
+              <div class="product-name">🔩 ${neto.name}</div>
+              <div class="product-details">Qtd: ${
+                neto.qty
+              } | R$ ${neto.unit_cost.toFixed(2)}</div>
+            </div>
+            <div class="product-actions">
+              <button class="btn-small danger" onclick="removerComponente('${
+                neto.name
+              }')">✕</button>
+            </div>
+          </div>
+        `;
+          });
+        });
+
+        container.innerHTML = html;
+
+        // Atualizar resumo
+        atualizarResumo();
+      }
+
+      function removerComponente(nome) {
+        if (
+          !confirm(`Deseja remover "${nome}" e todos seus componentes filhos?`)
+        ) {
+          return;
+        }
+
+        todosOsProdutos = todosOsProdutos.filter((p) => p.name !== nome);
+
+        // Remover também os filhos deste componente
+        let removidos = true;
+        while (removidos) {
+          const antes = todosOsProdutos.length;
+          todosOsProdutos = todosOsProdutos.filter(
+            (p) =>
+              !todosOsProdutos.some(
+                (pai) => pai.name === nome && p.parent_name === pai.name
+              )
+          );
+          removidos = todosOsProdutos.length < antes;
+        }
+
+        // Atualizar select
+        const select = document.getElementById("selecionarPai");
+        const options = Array.from(select.options);
+        options.forEach((opt) => {
+          if (opt.value === nome) {
+            select.removeChild(opt);
+          }
+        });
+
+        visualizarArvore();
+      }
+
+      function atualizarPai() {
+        // Apenas atualiza visualmente
+      }
+
+      function limparFormularioComponente() {
+        document.getElementById("nomeComponente").value = "";
+        document.getElementById("qtdComponente").value = "1";
+        document.getElementById("precoComponente").value = "";
+        document.getElementById("nomeComponente").focus();
+      }
+
+      function atualizarResumo() {
+        const resumo = document.getElementById("resumoArvore");
+        if (arvore) {
+          document.getElementById("totalProdutos").textContent =
+            todosOsProdutos.length;
+          document.getElementById("componentesRaiz").textContent =
+            todosOsProdutos.filter((p) => p.parent_name === arvore.name).length;
+
+          // Calcular profundidade
+          let profundidadeMax = 1;
+          const calcularProfundidade = (nomeAtual, profundidade = 1) => {
+            const filhos = todosOsProdutos.filter(
+              (p) => p.parent_name === nomeAtual
+            );
+            if (filhos.length > 0) {
+              filhos.forEach((f) => {
+                profundidadeMax = Math.max(
+                  profundidadeMax,
+                  calcularProfundidade(f.name, profundidade + 1)
+                );
+              });
+            }
+            return profundidade;
+          };
+          calcularProfundidade(arvore.name);
+
+          document.getElementById("profundidade").textContent = profundidadeMax;
+          resumo.style.display = "block";
+        }
+      }
+
+      async function salvarArvoreCompleta() {
+        if (!arvore || todosOsProdutos.length === 0) {
+          alert("Crie um produto e pelo menos um componente!");
+          return;
+        }
+
+        try {
+          const response = await fetch("http://localhost:8000/produtos/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(todosOsProdutos),
+          });
+
+          if (!response.ok) {
+            throw new Error(await response.text());
+          }
+
+          alert(`✓ ${todosOsProdutos.length} itens cadastrados com sucesso!`);
+
+          // Redirecionar para listar
+          setTimeout(() => {
+            window.location.href = "listar.html";
+          }, 1000);
+        } catch (e) {
+          alert("Erro ao salvar: " + e.message);
+        }
+      }
+
+      function limparTudo() {
+        if (!confirm("Deseja limpar tudo? Esta ação não pode ser desfeita.")) {
+          return;
+        }
+
+        arvore = null;
+        todosOsProdutos = [];
+        document.getElementById("nomeProdutoRaiz").value = "";
+        document.getElementById("precoRaiz").value = "";
+        document.getElementById("nomeProdutoRaiz").disabled = false;
+        document.getElementById("precoRaiz").disabled = false;
+        document.querySelector(".form-section button").disabled = false;
+        document.getElementById("selecionarPai").innerHTML =
+          '<option value="">-- Selecione um componente --</option>';
+        document.getElementById("sectionSalvar").style.display = "none";
+        document.getElementById("resumoArvore").style.display = "none";
+        document.getElementById("arvoreVisual").innerHTML =
+          '<div class="empty-message">Crie um produto principal para começar...</div>';
+        limparFormularioComponente();
+      }
+    </script>
+  </body>
+</html>

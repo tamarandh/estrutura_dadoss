@@ -1,8 +1,72 @@
 [
   {
-    "name": "faca",
+    "name": "Caneta",
+    "parent_name": null,
+    "qty": 1,
+    "unit_cost": 2.5,
+    "children": []
+  },
+  {
+    "name": "Tinta",
+    "parent_name": "Caneta",
+    "qty": 1,
+    "unit_cost": 0.8,
+    "children": []
+  },
+  {
+    "name": "Pigmento",
+    "parent_name": "Tinta",
+    "qty": 1,
+    "unit_cost": 0.3,
+    "children": []
+  },
+  {
+    "name": "Solvente",
+    "parent_name": "Tinta",
+    "qty": 1,
+    "unit_cost": 0.5,
+    "children": []
+  },
+  {
+    "name": "Corpo",
+    "parent_name": "Caneta",
     "qty": 1,
     "unit_cost": 1.0,
+    "children": []
+  },
+  {
+    "name": "Plástico",
+    "parent_name": "Corpo",
+    "qty": 1,
+    "unit_cost": 0.7,
+    "children": []
+  },
+  {
+    "name": "Clip",
+    "parent_name": "Corpo",
+    "qty": 1,
+    "unit_cost": 0.3,
+    "children": []
+  },
+  {
+    "name": "Tampa",
+    "parent_name": "Caneta",
+    "qty": 1,
+    "unit_cost": 0.7,
+    "children": []
+  },
+  {
+    "name": "Plástico",
+    "parent_name": "Tampa",
+    "qty": 1,
+    "unit_cost": 0.5,
+    "children": []
+  },
+  {
+    "name": "Vedação",
+    "parent_name": "Tampa",
+    "qty": 1,
+    "unit_cost": 0.2,
     "children": []
   }
 ]
