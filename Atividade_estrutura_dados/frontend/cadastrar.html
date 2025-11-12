@@ -1,35 +1,120 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>Cadastrar Produto</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-<header>
-  <h1>Cadastrar Produto</h1>
-  <!-- <nav>
-    <a href="index.html">Início</a>
-    <a href="listar.html">Listar</a>
-    <a href="explosao.html">Explosão</a>
-    <a href="implosao.html">Implosão</a>
-    <a href="atualizar.html">Atualizar</a>
-    <a href="excluir.html">Excluir</a>
-  </nav> -->
-</header>
-<main>
-  <div class="card">
-    <h2>Novo Produto</h2>
-    <form onsubmit="event.preventDefault(); cadastrarProduto();">
-      <input id="nome" placeholder="Nome do produto" required>
-      <input id="pai" placeholder="Cor (ou deixe vazio)">
-      <input id="qtd" type="number" placeholder="Quantidade" required step="0.01">
-      <input id="preco" type="number" placeholder="Custo unitário" required step="0.01">
-      <button type="submit">Cadastrar</button>
-    </form>
-  </div>
-    <a href="index.html"> <button>Voltar</button></a>
-</main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cadastrar Produto</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>➕ Cadastrar Produto</h1>
+    </header>
+    <main>
+      <div class="card">
+        <h2>➕ Cadastrar Novo Produto/Componente</h2>
+        <p>
+          Crie seus próprios produtos e componentes. Se for um componente,
+          indique o produto pai.
+        </p>
+
+        <form onsubmit="event.preventDefault(); cadastrarProduto();">
+          <label for="nome"><strong>Nome do Produto/Componente:</strong></label>
+          <input
+            id="nome"
+            placeholder="Ex: Computador, Placa-Mãe, CPU..."
+            required
+          />
+
+          <label for="pai"
+            ><strong
+              >Produto Pai (deixe vazio se for raiz/principal):</strong
+            ></label
+          >
+          <input
+            id="pai"
+            placeholder="Ex: Computador, Gabinete..."
+            list="pais"
+          />
+          <datalist id="pais"></datalist>
+
+          <label for="qtd"><strong>Quantidade:</strong></label>
+          <input
+            id="qtd"
+            type="number"
+            placeholder="1"
+            required
+            step="0.01"
+            value="1"
+            min="0.01"
+          />
+
+          <label for="preco"><strong>Custo Unitário (R$):</strong></label>
+          <input
+            id="preco"
+            type="number"
+            placeholder="0.00"
+            required
+            step="0.01"
+            value="0.00"
+            min="0"
+          />
+
+          <button type="submit" class="btn btn-success">✓ Cadastrar</button>
+          <a href="index.html"
+            ><button type="button" class="btn btn-secondary">
+              ← Voltar
+            </button></a
+          >
+        </form>
+
+        <hr />
+
+        <h3>📋 Produtos Raiz Cadastrados:</h3>
+        <div id="raizes" class="list"></div>
+      </div>
+    </main>
+
+    <script>
+      // Carregar lista de produtos pais ao abrir a página
+      async function carregarPais() {
+        try {
+          const produtos = await api("/produtos/");
+          const datalist = document.getElementById("pais");
+          datalist.innerHTML = produtos
+            .map((p) => `<option value="${p.name}">`)
+            .join("");
+
+          const raizes = document.getElementById("raizes");
+          const produtosRaiz = produtos.filter((p) => p.parent_name === null);
+          if (produtosRaiz.length === 0) {
+            raizes.innerHTML =
+              "<p style='color: #999;'>Nenhum produto raiz cadastrado ainda.</p>";
+          } else {
+            raizes.innerHTML = produtosRaiz
+              .map(
+                (p) => `
+        <div class="list-item">
+          <div><strong>${p.name}</strong> - R$ ${p.unit_cost.toFixed(2)}</div>
+          <div>
+            <button class="btn btn-info" onclick="explodir('${
+              p.name
+            }')">Ver Estrutura</button>
+            <button class="btn btn-danger" onclick="excluirProduto('${
+              p.name
+            }')">Excluir</button>
+          </div>
+        </div>
+      `
+              )
+              .join("");
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", carregarPais);
+    </script>
+  </body>
 </html>

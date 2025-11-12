@@ -1,31 +1,103 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>Atualizar Preço</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-<header>
-  <h1>Atualizar Preço</h1>
-  <!-- <nav>
-    <a href="index.html">Início</a>
-    <a href="listar.html">Listar</a>
-    <a href="cadastrar.html">Cadastrar</a>
-    <a href="explosao.html">Explosão</a>
-    <a href="implosao.html">Implosão</a>
-    <a href="excluir.html">Excluir</a>
-  </nav> -->
-</header>
-<main>
-  <div class="card">
-    <h2>Atualizar preço de componente</h2>
-    <input id="nome" placeholder="Nome do componente">
-    <input id="preco" type="number" step="0.01" placeholder="Novo preço">
-    <button onclick="atualizarPreco()">Atualizar</button>
-  </div>
-    <a href="index.html"> <button>Voltar</button></a>
-</main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Atualizar Preço</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>✏️ Atualizar Preço</h1>
+    </header>
+    <main>
+      <div class="card">
+        <h2>✏️ Atualizar Preço de Componente</h2>
+        <p>
+          Altere o custo unitário de um componente e veja como isso afeta o
+          custo total (Implosão):
+        </p>
+
+        <form onsubmit="event.preventDefault(); atualizarPreco();">
+          <label for="nome"><strong>Nome do Componente:</strong></label>
+          <input
+            id="nome"
+            placeholder="Ex: Tinta, Plástico, CPU..."
+            required
+            list="componentes"
+          />
+          <datalist id="componentes"></datalist>
+
+          <label for="preco"><strong>Novo Preço (R$):</strong></label>
+          <input
+            id="preco"
+            type="number"
+            step="0.01"
+            placeholder="0.00"
+            required
+            min="0"
+          />
+
+          <button type="submit" class="btn btn-primary">
+            ✓ Atualizar Preço
+          </button>
+          <a href="index.html"
+            ><button type="button" class="btn btn-secondary">
+              ← Voltar
+            </button></a
+          >
+        </form>
+
+        <hr />
+
+        <h3>📊 Componentes Cadastrados:</h3>
+        <div id="componentes-lista" class="list"></div>
+      </div>
+    </main>
+
+    <script>
+      // Carregar lista de componentes ao abrir a página
+      async function carregarComponentes() {
+        try {
+          const produtos = await api("/produtos/");
+          const datalist = document.getElementById("componentes");
+          datalist.innerHTML = produtos
+            .map((p) => `<option value="${p.name}">`)
+            .join("");
+
+          const lista = document.getElementById("componentes-lista");
+          if (produtos.length === 0) {
+            lista.innerHTML =
+              "<p style='color: #999;'>Nenhum componente cadastrado.</p>";
+          } else {
+            lista.innerHTML = produtos
+              .map(
+                (p) => `
+        <div class="list-item">
+          <div><strong>${p.name}</strong> <small>(Pai: ${
+                  p.parent_name || "Raiz"
+                })</small><br>Preço: R$ ${p.unit_cost.toFixed(2)}</div>
+          <div>
+            <button class="btn btn-secondary" onclick="definirComponente('${
+              p.name
+            }', ${p.unit_cost})">Editar Preço</button>
+          </div>
+        </div>
+      `
+              )
+              .join("");
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      function definirComponente(nome, preco) {
+        document.getElementById("nome").value = nome;
+        document.getElementById("preco").value = preco;
+      }
+
+      document.addEventListener("DOMContentLoaded", carregarComponentes);
+    </script>
+  </body>
 </html>

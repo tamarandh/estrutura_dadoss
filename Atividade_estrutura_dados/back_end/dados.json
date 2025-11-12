@@ -1,8 +1,22 @@
 [
   {
-    "name": "faca",
+    "name": "Celular",
     "qty": 1,
-    "unit_cost": 1.0,
+    "unit_cost": 5000.0,
+    "children": []
+  },
+  {
+    "name": "camera",
+    "parent_name": "Celular",
+    "qty": 1,
+    "unit_cost": 50.0,
+    "children": []
+  },
+  {
+    "name": "bateria",
+    "parent_name": "Celular",
+    "qty": 1,
+    "unit_cost": 100.0,
     "children": []
   }
 ]
