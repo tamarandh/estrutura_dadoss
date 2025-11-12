@@ -48,8 +48,6 @@ async function carregarLista() {
           p.parent_name || "-"
         } | qtd: ${p.qty} | preço: ${p.unit_cost}</small></div>
         <div>
-          <button onclick="explodir('${p.name}')">Explosão</button>
-          <button onclick="implodir('${p.name}')">Implosão</button>
           <button onclick="excluirProduto('${p.name}')">Excluir</button>
         </div>
       </div>
@@ -131,30 +129,6 @@ async function implodir(nome) {
     result.textContent = texto;
   } catch (e) {
     result.textContent = "❌ Erro ao calcular implosão: " + e.message;
-  }
-}
-
-async function testeCaneta() {
-  const result = document.getElementById("resultado");
-  if (result) result.textContent = "Carregando teste da caneta...";
-  try {
-    const data = await api("/teste/caneta", { method: "POST" });
-    result.textContent =
-      "🎯 TESTE 1 - CANETA\n\n" + JSON.stringify(data, null, 2);
-  } catch (e) {
-    result.textContent = "Erro: " + e.message;
-  }
-}
-
-async function testeComputador() {
-  const result = document.getElementById("resultado");
-  if (result) result.textContent = "Carregando teste do computador...";
-  try {
-    const data = await api("/teste/computador", { method: "POST" });
-    result.textContent =
-      "🖥️  TESTE 2 - COMPUTADOR\n\n" + JSON.stringify(data, null, 2);
-  } catch (e) {
-    result.textContent = "Erro: " + e.message;
   }
 }
 

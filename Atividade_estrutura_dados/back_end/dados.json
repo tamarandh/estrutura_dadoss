@@ -1,72 +1,22 @@
 [
   {
-    "name": "Caneta",
-    "parent_name": null,
+    "name": "Celular",
     "qty": 1,
-    "unit_cost": 2.5,
+    "unit_cost": 5000.0,
     "children": []
   },
   {
-    "name": "Tinta",
-    "parent_name": "Caneta",
+    "name": "camera",
+    "parent_name": "Celular",
     "qty": 1,
-    "unit_cost": 0.8,
+    "unit_cost": 50.0,
     "children": []
   },
   {
-    "name": "Pigmento",
-    "parent_name": "Tinta",
+    "name": "bateria",
+    "parent_name": "Celular",
     "qty": 1,
-    "unit_cost": 0.3,
-    "children": []
-  },
-  {
-    "name": "Solvente",
-    "parent_name": "Tinta",
-    "qty": 1,
-    "unit_cost": 0.5,
-    "children": []
-  },
-  {
-    "name": "Corpo",
-    "parent_name": "Caneta",
-    "qty": 1,
-    "unit_cost": 1.0,
-    "children": []
-  },
-  {
-    "name": "Plástico",
-    "parent_name": "Corpo",
-    "qty": 1,
-    "unit_cost": 0.7,
-    "children": []
-  },
-  {
-    "name": "Clip",
-    "parent_name": "Corpo",
-    "qty": 1,
-    "unit_cost": 0.3,
-    "children": []
-  },
-  {
-    "name": "Tampa",
-    "parent_name": "Caneta",
-    "qty": 1,
-    "unit_cost": 0.7,
-    "children": []
-  },
-  {
-    "name": "Plástico",
-    "parent_name": "Tampa",
-    "qty": 1,
-    "unit_cost": 0.5,
-    "children": []
-  },
-  {
-    "name": "Vedação",
-    "parent_name": "Tampa",
-    "qty": 1,
-    "unit_cost": 0.2,
+    "unit_cost": 100.0,
     "children": []
   }
 ]
